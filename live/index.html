@@ -459,6 +459,15 @@ function addPerson(participant,track=null){
   nameLabel.textContent=participant.name||identity;
   name.append(nameLabel);
   card.append(video,name);
+  // En el panel, tocar cualquier invitado también lo lleva al escenario principal.
+  if(isHostSession && !isHostParticipant(participant)){
+   card.style.cursor='pointer';
+   card.addEventListener('click',function(ev){
+    if(ev.target?.closest('button'))return;
+    ev.preventDefault();
+    showFeatured(identity);
+   });
+  }
   // Solo el anfitrión puede ampliar a los invitados.
   if(isHostSession && !isHostParticipant(participant)){
    const btn=document.createElement('button');
@@ -568,6 +577,13 @@ function attachRemoteMedia(track,participant){
   track.attach(video);
   video.autoplay=true;video.playsInline=true;
   video.play?.().catch(()=>{});
+  // Si el anfitrión dejó su cámara apagada, mostrar automáticamente la primera cámara invitada.
+  // Una vez elegida, la selección queda fija aunque entren más participantes.
+  if(isHostSession && !cameraOn && (!featuredIdentity || featuredIdentity===room?.localParticipant?.identity)){
+   showFeatured(participant.identity);
+  }else if(isHostSession){
+   restoreFeaturedStage();
+  }
  }else if(track.kind==='audio'){
   const audio=track.attach();
   audio.autoplay=true;
