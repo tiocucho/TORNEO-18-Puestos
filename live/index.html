@@ -379,6 +379,12 @@ body{background:#050505;color:#f4eee0;padding:14px}
  #reactionBar button .sticker-face{font-size:20px!important}
 }
 
+.reaction-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;padding:6px 12px!important;margin:0 0 6px!important;border:1px solid #b99135!important;border-radius:18px!important;background:#17120a!important;color:#f8d978!important;font-size:12px!important;font-weight:700!important}
+#reactionBar.hidden{display:none!important}
+#reactionBar:not(.hidden){display:flex!important;max-height:50px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:3px 0 5px!important;margin:0 0 6px!important}
+#reactionBar:not(.hidden) button{flex:0 0 44px!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:2px!important}
+#reactionBar:not(.hidden) button .sticker-face{font-size:20px!important}
+#reactionBar:not(.hidden) button .sticker-caption{font-size:7px!important}
 </style>
 </head>
 <body>
@@ -386,7 +392,7 @@ body{background:#050505;color:#f4eee0;padding:14px}
 <section id="home" class="card"><p class="gold">TU SALA. TU COMUNIDAD. EN VIVO.</p><h1>Conectá a tu gente.</h1><p>Videollamada de prueba con cámara, micrófono y comentarios compartidos.</p><label for="name">Tu nombre</label><input id="name" maxlength="40" placeholder="Tu nombre (obligatorio)" autocomplete="name" required><button id="createRoomBtn" class="primary hidden" onclick="createRoom()">＋ Crear sala (anfitrión)</button><button id="recoverRoomBtn" class="primary hidden" onclick="recoverHostRoom()">♻️ Recuperar mi sala como anfitrión</button><button onclick="document.getElementById('joinBox').classList.toggle('hidden')">Entrar con código</button><div id="joinBox" class="hidden"><input id="code" maxlength="50" placeholder="Código de sala"><button onclick="enterRoom()">Entrar a la sala</button></div></section>
 <section id="room" class="hidden"><div class="card"><button onclick="leaveRoom()">← Salir</button><button onclick="shareRoom()">Compartir enlace</button><button onclick="whatsapp()">WhatsApp</button><button id="endLiveBtn" class="primary hidden" onclick="endLive()">🔴 Apagar LIVE</button><h2 id="roomName" class="gold">Sala TÍO CUCHO</h2>
 <p id="status" class="status">Preparando conexión…</p><section id="turnTimer" aria-live="polite"><h3>⏱️ CRONÓMETRO</h3><div id="timerDisplay">01:00</div><div id="timerStatus" hidden></div><div id="timerHostControls" class="hidden"><button type="button" class="primary" id="timerStartBtn" onclick="startTurnTimer()">▶️ INICIAR</button><button type="button" id="timerResetBtn" onclick="resetTurnTimer()">↻ REINICIAR</button></div></section><div class="live-layout"><div id="liveStickyArea"><div class="live-topline"><h3 class="gold">👑 Anfitrión / pantalla principal</h3><div class="viewer-wrap"><button id="viewerCountBtn" class="viewer-count" type="button" onclick="toggleViewerList()" aria-expanded="false">👁️ 0 mirando ▾</button><div id="viewerList" class="viewer-list hidden" aria-live="polite"></div></div></div><div id="stage" class="stage"><p class="note">La pantalla principal aparece al conectarse.</p><div id="chatBubbles" aria-live="polite"></div></div></div><aside class="participants-panel"><h3 class="gold">👥 PARTICIPANTES</h3><div id="videos" class="videos"></div></aside></div><div id="soundControls"><button class="primary" id="soundBtn" onclick="activateSound()">🔊 Activar sonido</button></div><div class="card"><h3>💬 Comentarios de la sala</h3>
-<div id="reactionBar"><button type="button" onclick="sendReaction('👍 Like')"><span class="sticker-face">👍</span><span class="sticker-caption">Like</span></button>
+<button id="toggleReactionsBtn" type="button" class="reaction-toggle" onclick="toggleReactionBar()">😊 Mostrar stickers</button><div id="reactionBar" class="hidden"><button type="button" onclick="sendReaction('👍 Like')"><span class="sticker-face">👍</span><span class="sticker-caption">Like</span></button>
 <button type="button" onclick="sendReaction('❤️ Me gusta')"><span class="sticker-face">❤️</span><span class="sticker-caption">Me gusta</span></button>
 <button type="button" onclick="sendReaction('😂 Sí')"><span class="sticker-face">😂</span><span class="sticker-caption">Sí</span></button>
 <button type="button" onclick="sendReaction('🙅 No')"><span class="sticker-face">🙅</span><span class="sticker-caption">No</span></button>
@@ -903,6 +909,7 @@ function appendSticker(name,sticker){
  setTimeout(()=>card.remove(),8000);
  const layer=$('chatBubbles');if(layer){const bubble=document.createElement('div');bubble.className='chat-bubble chat-sticker-float';const who=document.createElement('strong');who.textContent=name;const msg=document.createElement('span');msg.textContent=sticker.emoji+' '+sticker.caption;bubble.append(who,msg);layer.append(bubble);while(layer.children.length>3)layer.firstElementChild.remove();setTimeout(()=>bubble.remove(),5000)}
 }
+window.toggleReactionBar=()=>{const bar=$('reactionBar'),button=$('toggleReactionsBtn');if(!bar||!button)return;const opening=bar.classList.contains('hidden');bar.classList.toggle('hidden',!opening);button.textContent=opening?'✖ Ocultar stickers':'😊 Mostrar stickers';};
 window.sendReaction=async(value)=>{
  const sticker=stickerCatalog.find(item=>item.label===value);
  if(!sticker)return;
