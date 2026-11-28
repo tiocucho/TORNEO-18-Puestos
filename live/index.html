@@ -385,6 +385,16 @@ body{background:#050505;color:#f4eee0;padding:14px}
 #reactionBar:not(.hidden) button{flex:0 0 44px!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:2px!important}
 #reactionBar:not(.hidden) button .sticker-face{font-size:20px!important}
 #reactionBar:not(.hidden) button .sticker-caption{font-size:7px!important}
+
+/* Escenario fijo: la llegada de invitados no modifica su tamaño ni su tarjeta seleccionada */
+#liveStickyArea{min-height:0!important;align-self:stretch!important}
+#stage{height:72vh!important;min-height:520px!important;max-height:850px!important;flex:0 0 72vh!important;contain:layout paint!important}
+#stage>.person{width:100%!important;height:100%!important;min-height:0!important;flex:1 1 auto!important;overflow:hidden!important}
+#stage>.person>video{display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;flex:1 1 auto!important;object-fit:contain!important;background:#000!important}
+@media(max-width:600px){
+ #stage{height:70vh!important;min-height:520px!important;max-height:850px!important;flex-basis:70vh!important}
+}
+
 </style>
 </head>
 <body>
@@ -639,16 +649,13 @@ function attachRemoteMedia(track,participant){
  const card=addPerson(participant);
  if(track.kind==='video'){
   const video=card.querySelector('video');
+  // La pista se conecta a la tarjeta del participante, pero nunca decide qué cámara ocupa el escenario.
+  // Solo una selección explícita del anfitrión (AMPLIAR/tocar la miniatura) puede cambiar la pantalla principal.
   track.attach(video);
   video.autoplay=true;video.playsInline=true;
+  video.setAttribute('playsinline','');
   video.play?.().catch(()=>{});
-  // Si el anfitrión dejó su cámara apagada, mostrar automáticamente la primera cámara invitada.
-  // Una vez elegida, la selección queda fija aunque entren más participantes.
-  if(isHostSession && !cameraOn && (!featuredIdentity || featuredIdentity===room?.localParticipant?.identity)){
-   showFeatured(participant.identity);
-  }else if(isHostSession){
-   restoreFeaturedStage();
-  }
+  if(isHostSession)restoreFeaturedStage();
  }else if(track.kind==='audio'){
   const audio=track.attach();
   audio.autoplay=true;
