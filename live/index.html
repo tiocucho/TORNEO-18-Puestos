@@ -594,25 +594,16 @@ function addPerson(participant,track=null){
   // En el panel, tocar cualquier invitado también lo lleva al escenario principal.
   if(isHostSession && !isHostParticipant(participant)){
    card.style.cursor='pointer';
+   card.style.touchAction='manipulation';
+   card.setAttribute('role','button');
+   card.setAttribute('aria-label','Mostrar en pantalla principal: '+(participant.name||identity));
    card.addEventListener('click',function(ev){
     if(ev.target?.closest('button'))return;
     ev.preventDefault();
     showFeatured(identity);
    });
   }
-  // Solo el anfitrión puede ampliar a los invitados.
-  if(isHostSession && !isHostParticipant(participant)){
-   const btn=document.createElement('button');
-   btn.type='button';
-   btn.textContent='⛶ AMPLIAR';
-   btn.style.cssText='display:block;width:100%;padding:12px;margin-top:5px;background:#f5d575;color:#111;font-weight:bold;border-radius:8px;touch-action:manipulation';
-   btn.addEventListener('click',function(ev){
-    ev.preventDefault();
-    ev.stopPropagation();
-    showFeatured(identity);
-   });
-   card.append(btn);
-  }
+  // Sin botón AMPLIAR: el anfitrión selecciona al invitado tocando directamente su círculo.
  }
 
  if(card.parentElement!==$('videos')) $('videos').append(card);
