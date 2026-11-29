@@ -428,6 +428,21 @@ body{background:#050505;color:#f4eee0;padding:14px}
 #videos .person video{display:block!important;width:64px!important;height:64px!important;aspect-ratio:1/1!important;object-fit:cover!important;border:2px solid #d4af37!important;border-radius:50%!important;background:#171717!important}
 #videos .person .name{display:block!important;width:100%!important;max-width:100%!important;padding:3px 2px!important;text-align:center!important;font-size:11px!important;line-height:1.15!important;overflow-wrap:anywhere!important;background:#080808!important;border-radius:5px!important}
 
+
+/* Invitados visibles desde que entran: avatar inicial hasta que exista video */
+.participants-panel{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:60!important}
+#videos .person{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;flex-direction:column!important;align-items:center!important}
+#videos .person .participant-avatar{
+ position:absolute!important;top:0!important;left:50%!important;transform:translateX(-50%)!important;
+ width:52px!important;height:52px!important;border-radius:50%!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;z-index:1!important;
+ background:linear-gradient(145deg,#3a2a10,#111)!important;border:2px solid #d4af37!important;
+ color:#ffe08a!important;font-size:17px!important;font-weight:900!important;pointer-events:none!important
+}
+#videos .person video{position:relative!important;z-index:2!important;background:transparent!important}
+#videos .person video:not([data-has-video="true"]){opacity:.0!important}
+#videos .person .name{position:relative!important;z-index:3!important}
+
 </style>
 </head>
 <body>
@@ -612,6 +627,10 @@ function addPerson(participant,track=null){
   card.className='person';
   card.id='p-'+identity;
 
+  const avatar=document.createElement('div');
+  avatar.className='participant-avatar';
+  avatar.textContent=(participant.name||identity).trim().split(/\s+/).slice(0,2).map(part=>part[0]||'').join('').toUpperCase()||'👤';
+  avatar.setAttribute('aria-hidden','true');
   const video=document.createElement('video');
   video.autoplay=true;
   video.playsInline=true;
@@ -628,7 +647,12 @@ function addPerson(participant,track=null){
   nameLabel.className='name-label';
   nameLabel.textContent=participant.name||identity;
   name.append(nameLabel);
-  card.append(video,name);
+  card.append(avatar,video,name);
+  // Hacer visible la tarjeta desde el primer instante, incluso sin pista de cámara.
+  card.style.display='flex';
+  card.style.visibility='visible';
+  card.style.opacity='1';
+  card.style.position='relative';
   // En el panel, tocar cualquier invitado también lo lleva al escenario principal.
   if(isHostSession){
    card.style.cursor='pointer';
@@ -644,7 +668,19 @@ function addPerson(participant,track=null){
   // Sin botón AMPLIAR: el anfitrión selecciona al invitado tocando directamente su círculo.
  }
 
- if(card.parentElement!==$('videos')) $('videos').append(card);
+ const rail=$('videos');
+ if(rail&&card.parentElement!==rail)rail.append(card);
+ const panel=rail?.closest('.participants-panel');
+ if(panel){
+  panel.style.display='block';
+  panel.style.visibility='visible';
+  panel.style.opacity='1';
+  panel.style.pointerEvents='auto';
+  panel.style.zIndex='60';
+ }
+ card.style.display='flex';
+ card.style.visibility='visible';
+ card.style.opacity='1';
 
 
  if(isHostParticipant(participant) && !featuredIdentity){
