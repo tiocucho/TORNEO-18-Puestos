@@ -774,6 +774,7 @@ function attachRemoteMedia(track,participant){
   video.setAttribute('playsinline','');
   video.setAttribute('autoplay','');
   track.attach(video);
+  video.dataset.hasVideo='true';
   video.play?.().catch(()=>{});
   if(isHostSession)restoreFeaturedStage();
   if(participant.identity===featuredIdentity)requestAnimationFrame(()=>attachFeaturedVideo(participant.identity));
