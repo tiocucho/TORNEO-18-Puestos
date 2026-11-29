@@ -486,8 +486,28 @@ function restoreFeaturedStage(){
  }
  featuredIdentity=wanted;
  preferredFeaturedIdentity=wanted;
+ requestAnimationFrame(()=>reattachFeaturedVideo(wanted));
 }
 
+function reattachFeaturedVideo(identity){
+ const card=document.getElementById('p-'+identity);
+ const video=card?.querySelector('video');
+ if(!card||!video||!room)return;
+ let publication=null;
+ if(room.localParticipant?.identity===identity){
+  publication=[...room.localParticipant.trackPublications.values()].find(p=>p.source===Track.Source.Camera);
+ }else{
+  const participant=room.remoteParticipants.get(identity);
+  publication=participant?[...participant.trackPublications.values()].find(p=>p.source===Track.Source.Camera):null;
+ }
+ const track=publication?.track;
+ if(!track)return;
+ video.muted=true;video.defaultMuted=true;video.autoplay=true;video.playsInline=true;
+ video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('autoplay','');
+ try{track.detach(video);}catch(e){}
+ try{track.attach(video);}catch(e){console.warn('No se pudo reanexar la cámara principal:',e);return;}
+ video.play?.().catch(()=>{});
+}
 function isHostParticipant(p){
  return !!p?.identity?.startsWith('host-');
 }
@@ -506,6 +526,9 @@ function showFeatured(identity,broadcast=true){
  if(previous && previous!==card) $('videos').append(previous);
 
  stage.replaceChildren(card,$('chatBubbles'));
+ // Safari iOS puede dejar negra una pista LiveKit cuando su elemento <video>
+ // se mueve entre contenedores. Reanexar la pista después de moverla al escenario.
+ requestAnimationFrame(()=>reattachFeaturedVideo(identity));
 
  // El anfitrión comunica a toda la sala qué participante debe verse en grande.
  if(broadcast && isHostSession && room?.localParticipant){
