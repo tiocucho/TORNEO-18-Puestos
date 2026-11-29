@@ -615,7 +615,7 @@ function addPerson(participant,track=null){
   name.append(nameLabel);
   card.append(video,name);
   // En el panel, tocar cualquier invitado también lo lleva al escenario principal.
-  if(isHostSession && !isHostParticipant(participant)){
+  if(isHostSession){
    card.style.cursor='pointer';
    card.style.touchAction='manipulation';
    card.setAttribute('role','button');
