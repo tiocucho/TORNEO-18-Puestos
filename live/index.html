@@ -525,6 +525,11 @@ function addPerson(participant,track=null){
   const video=document.createElement('video');
   video.autoplay=true;
   video.playsInline=true;
+  video.muted=true;
+  video.defaultMuted=true;
+  video.setAttribute('muted','');
+  video.setAttribute('playsinline','');
+  video.setAttribute('autoplay','');
   video.controls=false;
 
   const name=document.createElement('div');
@@ -649,11 +654,17 @@ function attachRemoteMedia(track,participant){
  const card=addPerson(participant);
  if(track.kind==='video'){
   const video=card.querySelector('video');
-  // La pista se conecta a la tarjeta del participante, pero nunca decide qué cámara ocupa el escenario.
-  // Solo una selección explícita del anfitrión (AMPLIAR/tocar la miniatura) puede cambiar la pantalla principal.
-  track.attach(video);
-  video.autoplay=true;video.playsInline=true;
+  // En Safari/iPhone las miniaturas con autoplay deben estar silenciadas:
+  // el audio remoto se reproduce aparte, en elementos <audio>.
+  // Así la cámara aparece en el círculo sin necesitar tocar AMPLIAR.
+  video.muted=true;
+  video.defaultMuted=true;
+  video.setAttribute('muted','');
+  video.autoplay=true;
+  video.playsInline=true;
   video.setAttribute('playsinline','');
+  video.setAttribute('autoplay','');
+  track.attach(video);
   video.play?.().catch(()=>{});
   if(isHostSession)restoreFeaturedStage();
  }else if(track.kind==='audio'){
