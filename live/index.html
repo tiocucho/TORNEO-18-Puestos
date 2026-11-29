@@ -395,6 +395,11 @@ body{background:#050505;color:#f4eee0;padding:14px}
  #stage{height:70vh!important;min-height:520px!important;max-height:850px!important;flex-basis:70vh!important}
 }
 
+
+#stage>#featuredPerson{display:flex!important;flex-direction:column!important;width:100%!important;height:100%!important;min-height:0!important;background:#000!important;border:0!important;padding:0!important;margin:0!important;overflow:hidden!important}
+#stage>#featuredPerson>#featuredVideo{display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;flex:1 1 auto!important;object-fit:contain!important;background:#000!important}
+#stage>#featuredPerson>.name{flex:0 0 auto!important;min-height:32px!important;color:#fff!important;background:#080808!important}
+
 </style>
 </head>
 <body>
@@ -476,23 +481,11 @@ function featuredStorageKey(){return 'tc_featured_'+roomCode;}
 function restoreFeaturedStage(){
  const wanted=lockedFeaturedIdentity||preferredFeaturedIdentity||featuredIdentity;
  if(!wanted)return;
- const card=document.getElementById('p-'+wanted);
- if(!card){pendingFeaturedIdentity=wanted;return;}
- const stage=$('stage');
- if(card.parentElement!==stage || stage.querySelector('.person')!==card){
-  const current=stage.querySelector('.person');
-  if(current&&current!==card)$('videos').append(current);
-  stage.replaceChildren(card,$('chatBubbles'));
- }
- featuredIdentity=wanted;
- preferredFeaturedIdentity=wanted;
- requestAnimationFrame(()=>reattachFeaturedVideo(wanted));
+ showFeatured(wanted,false);
 }
-
-function reattachFeaturedVideo(identity){
- const card=document.getElementById('p-'+identity);
- const video=card?.querySelector('video');
- if(!card||!video||!room)return;
+function attachFeaturedVideo(identity){
+ const video=$('featuredVideo');
+ if(!video||!room)return;
  let publication=null;
  if(room.localParticipant?.identity===identity){
   publication=[...room.localParticipant.trackPublications.values()].find(p=>p.source===Track.Source.Camera);
@@ -505,7 +498,7 @@ function reattachFeaturedVideo(identity){
  video.muted=true;video.defaultMuted=true;video.autoplay=true;video.playsInline=true;
  video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('autoplay','');
  try{track.detach(video);}catch(e){}
- try{track.attach(video);}catch(e){console.warn('No se pudo reanexar la cámara principal:',e);return;}
+ try{track.attach(video);}catch(e){console.warn('No se pudo conectar el video principal:',e);return;}
  video.play?.().catch(()=>{});
 }
 function isHostParticipant(p){
@@ -520,17 +513,26 @@ function showFeatured(identity,broadcast=true){
  try{if(roomCode)sessionStorage.setItem(featuredStorageKey(),identity);}catch(e){}
  if(!card){pendingFeaturedIdentity=identity;return false;}
  pendingFeaturedIdentity=null;
-
  const stage=$('stage');
- const previous=stage.querySelector('.person');
- if(previous && previous!==card) $('videos').append(previous);
-
- stage.replaceChildren(card,$('chatBubbles'));
- // Safari iOS puede dejar negra una pista LiveKit cuando su elemento <video>
- // se mueve entre contenedores. Reanexar la pista después de moverla al escenario.
- requestAnimationFrame(()=>reattachFeaturedVideo(identity));
-
- // El anfitrión comunica a toda la sala qué participante debe verse en grande.
+ let featured=$('featuredPerson');
+ if(!featured){
+  featured=document.createElement('div');
+  featured.id='featuredPerson';
+  featured.className='person';
+ }
+ const video=document.createElement('video');
+ video.id='featuredVideo';
+ video.autoplay=true;video.playsInline=true;video.muted=true;video.defaultMuted=true;
+ video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('autoplay','');
+ video.controls=false;
+ const name=document.createElement('div');
+ name.className='name';
+ name.textContent=card.querySelector('.name-label')?.textContent||identity;
+ featured.replaceChildren(video,name);
+ stage.replaceChildren(featured,$('chatBubbles'));
+ // El video grande usa su propio elemento: no se mueve ni se reutiliza el video
+ // de la miniatura. Así iOS Safari no pierde la pista al entrar otra persona.
+ requestAnimationFrame(()=>attachFeaturedVideo(identity));
  if(broadcast && isHostSession && room?.localParticipant){
   const payload=new TextEncoder().encode(JSON.stringify({type:'spotlight',identity}));
   room.localParticipant.publishData(payload,{reliable:true}).catch(err=>console.error('No se pudo sincronizar la pantalla principal:',err));
@@ -594,9 +596,7 @@ function addPerson(participant,track=null){
   }
  }
 
- if(card.parentElement!==$('stage') && card.parentElement!==$('videos')){
-  $('videos').append(card);
- }
+ if(card.parentElement!==$('videos')) $('videos').append(card);
 
 
  if(isHostParticipant(participant) && !featuredIdentity){
@@ -698,6 +698,7 @@ function attachRemoteMedia(track,participant){
   track.attach(video);
   video.play?.().catch(()=>{});
   if(isHostSession)restoreFeaturedStage();
+  if(participant.identity===featuredIdentity)requestAnimationFrame(()=>attachFeaturedVideo(participant.identity));
  }else if(track.kind==='audio'){
   const audio=track.attach();
   audio.autoplay=true;
@@ -765,6 +766,7 @@ window.toggleCamera=async()=>{
   video.setAttribute('playsinline','');
   video.setAttribute('autoplay','');
   pub.track.attach(video);
+  if(room.localParticipant.identity===featuredIdentity)requestAnimationFrame(()=>attachFeaturedVideo(featuredIdentity));
   try{await video.play()}catch(e){
    setStatus('La cámara está encendida. Tocá el video para permitir la reproducción.');
   }
