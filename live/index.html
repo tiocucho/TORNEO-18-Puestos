@@ -842,7 +842,7 @@ window.createRoom=async()=>{if(!requireDisplayName())return;isHostSession=true;$
 window.recoverHostRoom=async()=>{if(!requireDisplayName())return;const savedRoom=localStorage.getItem('tc_host_room');if(!savedRoom){alert('No hay una sala anterior guardada en este teléfono.');return}isHostSession=true;roomCode=savedRoom;showRoom();$('endLiveBtn').classList.remove('hidden');try{await connectRoom()}catch(e){setStatus('No se pudo recuperar la sala: '+e.message);console.error(e)}};
 window.enterRoom=async()=>{if(!requireDisplayName())return;isHostSession=false;roomCode=$('code').value.trim().toUpperCase();if(!roomCode){alert('Escribí el código de sala.');return}showRoom();try{await connectRoom()}catch(e){setStatus('No se pudo conectar: '+e.message+' · Revisá el código y el servidor de prueba.');console.error(e)}};
 let cameraStarting=false;
-const cameraControl=()=>document.querySelector('.local-cam-control');
+const cameraControl=()=>document.querySelector('.local-cam-control,.local-camera-toggle');
 window.toggleCamera=async()=>{
  if(!room?.localParticipant)return;
  if(!cameraAccessGranted){setStatus('Cámara bloqueada: solo la persona en pantalla principal puede encenderla.');return;}
