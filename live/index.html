@@ -710,6 +710,94 @@ body{background:#050505;color:#f4eee0;padding:14px}
  font-size:8px!important;line-height:1.05!important;overflow-wrap:anywhere!important;
  background:#080808dd!important;color:#fff!important;border-radius:4px!important;
 }
+
+/* TIO CUCHO LIVE — corrección consolidada de escenario y miniaturas */
+.live-layout{
+ display:block!important;position:relative!important;width:100%!important;
+ min-height:0!important;margin:6px 0 8px!important;isolation:isolate!important;
+}
+#liveStickyArea{
+ display:block!important;position:relative!important;width:100%!important;
+ max-width:none!important;min-width:0!important;overflow:visible!important;
+ isolation:isolate!important;transform:none!important;z-index:auto!important;
+ padding:5px!important;
+}
+#liveStickyArea>#stage{
+ position:relative!important;z-index:0!important;display:flex!important;
+ width:100%!important;height:72vh!important;min-height:500px!important;
+ max-height:850px!important;overflow:hidden!important;isolation:auto!important;
+ contain:none!important;background:#000!important;
+}
+#liveStickyArea>#stage>#featuredPerson{
+ position:relative!important;z-index:0!important;display:flex!important;
+ width:100%!important;height:100%!important;min-height:0!important;
+ flex-direction:column!important;align-items:stretch!important;
+}
+#liveStickyArea>#stage>#featuredPerson>#featuredVideo{
+ display:block!important;position:relative!important;z-index:0!important;
+ width:100%!important;height:100%!important;min-height:0!important;
+ max-height:100%!important;flex:1 1 auto!important;object-fit:cover!important;
+}
+#liveStickyArea>.participants-panel{
+ display:block!important;position:absolute!important;
+ z-index:100000!important;top:78px!important;right:7px!important;
+ left:auto!important;bottom:auto!important;transform:none!important;
+ width:58px!important;min-width:58px!important;max-width:58px!important;
+ height:auto!important;max-height:calc(72vh - 100px)!important;
+ margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;isolation:isolate!important;
+}
+#liveStickyArea>.participants-panel>h3{display:none!important}
+#liveStickyArea>.participants-panel #videos.videos{
+ display:flex!important;position:relative!important;z-index:100000!important;
+ flex-direction:column!important;align-items:center!important;gap:8px!important;
+ width:100%!important;margin:0!important;padding:0!important;overflow:visible!important;
+ background:transparent!important;border:0!important;
+}
+#liveStickyArea>.participants-panel #videos .person{
+ display:flex!important;position:relative!important;z-index:100000!important;
+ flex:0 0 auto!important;flex-direction:column!important;align-items:center!important;
+ width:54px!important;min-width:54px!important;max-width:54px!important;
+ min-height:58px!important;margin:0!important;padding:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#liveStickyArea>.participants-panel #videos .person.is-featured{display:none!important}
+#liveStickyArea>.participants-panel #videos .person video,
+#liveStickyArea>.participants-panel #videos .person .participant-avatar{
+ display:flex!important;position:relative!important;z-index:100000!important;
+ width:46px!important;height:46px!important;min-width:46px!important;max-width:46px!important;
+ border:2px solid #d4af37!important;border-radius:50%!important;object-fit:cover!important;
+ background:#17120a!important;
+}
+#liveStickyArea>.participants-panel #videos .person .name{
+ display:block!important;position:relative!important;z-index:100000!important;
+ width:54px!important;max-width:54px!important;margin-top:2px!important;padding:2px 1px!important;
+ text-align:center!important;font-size:8px!important;line-height:1.05!important;
+ overflow-wrap:anywhere!important;background:#080808dd!important;color:#fff!important;
+ border:0!important;border-radius:4px!important;
+}
+#soundControls{position:relative!important;z-index:1!important}
+@media(max-width:600px){
+ .live-layout{display:block!important;min-height:0!important}
+ #liveStickyArea{width:100%!important;padding:5px!important}
+ #liveStickyArea>#stage{height:72vh!important;min-height:500px!important;max-height:820px!important}
+ #liveStickyArea>.participants-panel{
+  top:74px!important;right:5px!important;width:54px!important;
+  min-width:54px!important;max-width:54px!important;max-height:calc(72vh - 92px)!important;
+ }
+ #liveStickyArea>.participants-panel #videos.videos{gap:7px!important}
+ #liveStickyArea>.participants-panel #videos .person{
+  width:50px!important;min-width:50px!important;max-width:50px!important;min-height:54px!important;
+ }
+ #liveStickyArea>.participants-panel #videos .person video,
+ #liveStickyArea>.participants-panel #videos .person .participant-avatar{
+  width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;
+ }
+ #liveStickyArea>.participants-panel #videos .person .name{width:50px!important;max-width:50px!important}
+}
+
 </style>
 </head>
 <body>
