@@ -573,6 +573,57 @@ body{background:#050505;color:#f4eee0;padding:14px}
  .live-layout>.participants-panel #videos .person .participant-avatar{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important}
  .stage{width:100%!important}
 }
+
+/* AJUSTE DE REFERENCIA: miniaturas por encima del video y más pegadas al borde,
+   con menor tamaño para no quedar junto al rostro del anfitrión. */
+.live-layout{position:relative!important;isolation:isolate!important}
+#liveStickyArea{position:relative!important;z-index:1!important;transform:none!important}
+.live-layout>.participants-panel{
+ position:absolute!important;z-index:99999!important;
+ top:76px!important;right:3px!important;left:auto!important;
+ width:44px!important;min-width:44px!important;max-width:44px!important;
+ max-height:calc(100% - 92px)!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ overflow-x:hidden!important;overflow-y:auto!important;pointer-events:auto!important;
+}
+.live-layout>.participants-panel>h3{display:none!important}
+.live-layout>.participants-panel #videos.videos{
+ position:relative!important;z-index:99999!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ gap:6px!important;width:100%!important;padding:0!important;margin:0!important;
+ background:transparent!important;border:0!important;overflow:visible!important;
+}
+.live-layout>.participants-panel #videos .person{
+ position:relative!important;z-index:99999!important;
+ display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
+ align-items:center!important;width:42px!important;min-width:42px!important;max-width:42px!important;
+ min-height:47px!important;margin:0!important;padding:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.live-layout>.participants-panel #videos .person.is-featured{display:none!important}
+.live-layout>.participants-panel #videos .person video,
+.live-layout>.participants-panel #videos .person .participant-avatar{
+ position:relative!important;z-index:99999!important;
+ width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;
+ border:2px solid #d4af37!important;border-radius:50%!important;object-fit:cover!important;
+}
+.live-layout>.participants-panel #videos .person .name{
+ display:block!important;width:42px!important;max-width:42px!important;
+ margin-top:1px!important;padding:1px!important;text-align:center!important;
+ font-size:8px!important;line-height:1.05!important;overflow-wrap:anywhere!important;
+ background:#080808dd!important;color:#fff!important;border-radius:4px!important;
+}
+#stage,#stage>#featuredPerson,#stage>#featuredPerson>#featuredVideo{
+ position:relative!important;z-index:1!important;
+}
+@media(max-width:600px){
+ .live-layout>.participants-panel{top:72px!important;right:2px!important;width:42px!important;min-width:42px!important;max-width:42px!important;max-height:calc(100% - 86px)!important}
+ .live-layout>.participants-panel #videos.videos{gap:5px!important}
+ .live-layout>.participants-panel #videos .person{width:40px!important;min-width:40px!important;max-width:40px!important;min-height:44px!important}
+ .live-layout>.participants-panel #videos .person video,
+ .live-layout>.participants-panel #videos .person .participant-avatar{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important}
+ .live-layout>.participants-panel #videos .person .name{width:40px!important;max-width:40px!important;font-size:7px!important}
+}
 </style>
 </head>
 <body>
