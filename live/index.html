@@ -670,6 +670,46 @@ body{background:#050505;color:#f4eee0;padding:14px}
  #liveStickyArea>.participants-panel #videos .person video,
  #liveStickyArea>.participants-panel #videos .person .participant-avatar{width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important}
 }
+
+/* FIX REAL tras mover el panel dentro de #liveStickyArea:
+   los selectores anteriores apuntaban al padre equivocado. */
+#liveStickyArea{position:relative!important;isolation:isolate!important;overflow:visible!important}
+#liveStickyArea>.participants-panel{
+ display:block!important;position:absolute!important;
+ top:74px!important;right:7px!important;left:auto!important;bottom:auto!important;
+ width:52px!important;min-width:52px!important;max-width:52px!important;
+ height:auto!important;max-height:calc(100% - 90px)!important;
+ margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ z-index:2147483647!important;visibility:visible!important;opacity:1!important;
+}
+#liveStickyArea>.participants-panel>h3{display:none!important}
+#liveStickyArea>#stage{position:relative!important;z-index:1!important;width:100%!important}
+#liveStickyArea>.participants-panel #videos.videos{
+ display:flex!important;position:relative!important;flex-direction:column!important;
+ align-items:center!important;gap:7px!important;width:100%!important;
+ overflow:visible!important;background:transparent!important;border:0!important;
+}
+#liveStickyArea>.participants-panel #videos .person{
+ display:flex!important;position:relative!important;z-index:2147483647!important;
+ flex:0 0 auto!important;flex-direction:column!important;align-items:center!important;
+ width:48px!important;min-width:48px!important;max-width:48px!important;
+ min-height:52px!important;margin:0!important;padding:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#liveStickyArea>.participants-panel #videos .person.is-featured{display:none!important}
+#liveStickyArea>.participants-panel #videos .person video,
+#liveStickyArea>.participants-panel #videos .person .participant-avatar{
+ display:flex!important;position:relative!important;z-index:2147483647!important;
+ width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;
+ border:2px solid #d4af37!important;border-radius:50%!important;object-fit:cover!important;
+}
+#liveStickyArea>.participants-panel #videos .person .name{
+ display:block!important;width:48px!important;max-width:48px!important;
+ margin-top:1px!important;padding:1px!important;text-align:center!important;
+ font-size:8px!important;line-height:1.05!important;overflow-wrap:anywhere!important;
+ background:#080808dd!important;color:#fff!important;border-radius:4px!important;
+}
 </style>
 </head>
 <body>
