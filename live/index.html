@@ -881,11 +881,14 @@ window.activateSound=async()=>{
  }catch(e){setStatus('No se pudo activar el sonido: '+e.message);}
 };
 const TOKEN_WORKER_URL='https://tio-cucho-live-aprobaciones.joalalir.workers.dev';
-let hostAccessCode=null;
+let hostAccessCode=localStorage.getItem('tc_host_access_code')||null;
 function requestHostAccessCode(){
- const code=prompt('Ingresá tu PIN privado de anfitrión para iniciar TÍO CUCHO LIVE:');
- if(!code||!code.trim()){alert('Necesitás ingresar tu PIN de anfitrión para iniciar el LIVE.');return false;}
- hostAccessCode=code.trim();return true;
+ if(hostAccessCode)return true;
+ const code=prompt('Para vincular este dispositivo una sola vez, ingresá tu PIN privado de anfitrión:');
+ if(!code||!code.trim()){alert('No se pudo vincular este dispositivo.');return false;}
+ hostAccessCode=code.trim();
+ try{localStorage.setItem('tc_host_access_code',hostAccessCode);}catch(e){}
+ return true;
 }
 async function requestWorker(path,payload){
  const response=await fetch(TOKEN_WORKER_URL+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
