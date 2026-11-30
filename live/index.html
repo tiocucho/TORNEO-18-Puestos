@@ -1186,7 +1186,7 @@ roomCode=existing.trim().toUpperCase();
 $('code').value=roomCode;
 // Si este enlace corresponde a la sala que creó este mismo teléfono y conserva
 // la marca de anfitrión, no permitir que la recuperación se convierta en entrada de invitado.
-const isSavedHostLink=params.get('anfitrion')==='1'&&savedHostRoom===roomCode;
+const isSavedHostLink=!!savedHostRoom&&savedHostRoom===roomCode;
 if(!isSavedHostLink)$('joinBox').classList.remove('hidden');
 }
 </script>
