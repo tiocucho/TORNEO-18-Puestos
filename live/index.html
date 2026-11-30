@@ -471,17 +471,17 @@ body{background:#050505;color:#f4eee0;padding:14px}
 #videos .person .participant-avatar{display:flex!important;visibility:visible!important;opacity:1!important}
 #videos .person video:not([data-has-video="true"]){opacity:0!important}
 
-/* Vista móvil: participantes en columna lateral derecha, sin cubrir el escenario. */
+/* Vista móvil corregida: columna real a la derecha, sin superponer el escenario. */
 @media(max-width:600px){
- .live-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 76px!important;gap:6px!important;align-items:start!important}
- #liveStickyArea{grid-column:1!important;grid-row:1!important;min-width:0!important}
- .participants-panel{grid-column:2!important;grid-row:1!important;order:initial!important;width:76px!important;min-width:0!important;max-height:68vh!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;padding:6px 3px!important}
- .participants-panel>h3{font-size:9px!important;line-height:1.15!important;text-align:center!important;margin:2px 0 7px!important;overflow-wrap:anywhere!important}
- #videos.videos{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;overflow-x:hidden!important;overflow-y:visible!important;padding:3px 0 8px!important;min-height:0!important}
- #videos .person{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;width:66px!important;min-width:66px!important;max-width:66px!important;min-height:66px!important;align-items:center!important;justify-content:flex-start!important;position:relative!important;padding:2px!important}
- #videos .person video{display:block!important;width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;aspect-ratio:1/1!important;border-radius:50%!important;object-fit:cover!important}
- #videos .person .participant-avatar{width:48px!important;height:48px!important}
- #videos .person .name{display:flex!important;width:100%!important;justify-content:center!important;text-align:center!important;font-size:9px!important;line-height:1.05!important;padding:3px 0!important;overflow-wrap:anywhere!important}
+ .live-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 64px!important;gap:5px!important;align-items:stretch!important;position:relative!important}
+ #liveStickyArea{grid-column:1!important;grid-row:1!important;position:relative!important;min-width:0!important;width:auto!important}
+ .participants-panel{position:static!important;inset:auto!important;grid-column:2!important;grid-row:1!important;align-self:start!important;order:initial!important;display:block!important;width:64px!important;min-width:64px!important;max-width:64px!important;max-height:68vh!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0!important;padding:5px 2px!important;background:#100e0a!important;border:1px solid #5e4b25!important;border-radius:12px!important;z-index:1!important}
+ .participants-panel>h3{font-size:8px!important;line-height:1.1!important;text-align:center!important;margin:2px 0 6px!important;overflow-wrap:anywhere!important}
+ #videos.videos{position:static!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;overflow:visible!important;padding:3px 0!important;min-height:0!important}
+ #videos .person{position:relative!important;display:flex!important;flex:0 0 auto!important;flex-direction:column!important;width:56px!important;min-width:56px!important;max-width:56px!important;min-height:62px!important;align-items:center!important;justify-content:flex-start!important;padding:2px!important;margin:0!important}
+ #videos .person video{display:block!important;position:relative!important;width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;aspect-ratio:1/1!important;border-radius:50%!important;object-fit:cover!important}
+ #videos .person .participant-avatar{width:42px!important;height:42px!important}
+ #videos .person .name{display:flex!important;width:100%!important;justify-content:center!important;text-align:center!important;font-size:8px!important;line-height:1.05!important;padding:2px 0!important;overflow-wrap:anywhere!important}
 }</style>
 </head>
 <body>
