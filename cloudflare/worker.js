@@ -29,8 +29,7 @@ async function roomState(env,room){
  if(!found)return {banned:[]};
  try{const meta=JSON.parse(found.metadata||"{}");return {banned:Array.isArray(meta.tioCuchoBanned)?meta.tioCuchoBanned:[],metadata:meta};}catch{return {banned:[]};}
 }
-async function verifyHost(env,room,hostIdentity,hostCode){
- if(hostCode!==env.HOST_ACCESS_CODE)return false;
+async function verifyHost(env,room,hostIdentity){
  const list=await lk(env,room,"ListParticipants",{room});
  return (list.participants||[]).some(p=>p.identity===hostIdentity&&String(hostIdentity).startsWith("host-"));
 }
@@ -41,11 +40,10 @@ export default {async fetch(request,env){
  try{
   const d=await request.json(),room=String(d.room||"").trim();
   if(!/^[a-zA-Z0-9_-]{3,48}$/.test(room))return json({error:"Sala inválida."},400);
-  if(!env.LIVEKIT_URL||!env.LIVEKIT_API_KEY||!env.LIVEKIT_API_SECRET||!env.HOST_ACCESS_CODE)return json({error:"Faltan secretos del servidor."},503);
+  if(!env.LIVEKIT_URL||!env.LIVEKIT_API_KEY||!env.LIVEKIT_API_SECRET)return json({error:"Faltan secretos del servidor."},503);
   if(url.pathname==="/token"){
    const name=String(d.name||"").trim().slice(0,40),identity=String(d.identity||"").trim(),host=d.role==="host";
    if(!name||!identity||identity.length>128)return json({error:"Nombre o identidad inválidos."},400);
-   if(host&&d.hostCode!==env.HOST_ACCESS_CODE)return json({error:"Código de anfitrión incorrecto."},403);
    const state=await roomState(env,room);
    if(state.banned.includes(identity))return json({error:"Fuiste expulsado de esta sala y no podés volver a entrar."},403);
    const now=Math.floor(Date.now()/1000);
@@ -55,7 +53,7 @@ export default {async fetch(request,env){
   if(url.pathname==="/kick"){
    const hostIdentity=String(d.hostIdentity||""),targetIdentity=String(d.targetIdentity||"");
    if(!targetIdentity||targetIdentity===hostIdentity)return json({error:"Participante inválido."},400);
-   if(!await verifyHost(env,room,hostIdentity,d.hostCode))return json({error:"No autorizado: solo el anfitrión puede expulsar."},403);
+   if(!await verifyHost(env,room,hostIdentity))return json({error:"No autorizado: solo el anfitrión puede expulsar."},403);
    const state=await roomState(env,room);
    if(!state.banned.includes(targetIdentity))state.banned.push(targetIdentity);
    const metadata={...(state.metadata||{}),tioCuchoBanned:state.banned};
