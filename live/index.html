@@ -630,7 +630,9 @@ function showFeatured(identity,broadcast=true){
  featured.replaceChildren(video,name);
  const cameraControls=$('liveCameraControls');
  stage.replaceChildren(featured,$('chatBubbles'));
- if(cameraControls)stage.append(cameraControls);
+ // Los controles permanecen debajo del escenario, junto a «Activar sonido».
+ // Nunca se insertan dentro de #stage porque el CSS del escenario los oculta y tapan el video.
+ if(cameraControls&&$('soundControls')&&cameraControls.parentElement!==$('soundControls'))$('soundControls').append(cameraControls);
  // El video grande usa su propio elemento: no se mueve ni se reutiliza el video
  // de la miniatura. Así iOS Safari no pierde la pista al entrar otra persona.
  requestAnimationFrame(()=>attachFeaturedVideo(identity));
