@@ -1064,11 +1064,12 @@ function addPerson(participant,track=null){
  }
 
  if(pendingFeaturedIdentity===identity){
+  // Solo completar una selección que se pidió antes de crear la tarjeta.
   showFeatured(identity,false);
- }else if(isHostSession && featuredIdentity && featuredIdentity!==identity){
-  // La llegada de otro invitado nunca reemplaza la pantalla elegida por el anfitrión.
-  restoreFeaturedStage();
  }
+ // IMPORTANTE: al entrar un participante nuevo no reconstruir #featuredPerson
+ // ni volver a adjuntar la pista principal. Eso provocaba el pantallazo negro
+ // de 2–3 segundos únicamente en el teléfono del anfitrión.
 
  if(track && track.kind==='video'){
   const video=card.querySelector('video');
