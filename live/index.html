@@ -783,7 +783,10 @@ function addLocalCard(){
   };
   cleanNullText();
   new MutationObserver(cleanNullText).observe(card,{childList:true,subtree:true});
-  showFeatured(preferredFeaturedIdentity||lp.identity);
+  const savedFeatured=preferredFeaturedIdentity;
+  const validSavedFeatured=savedFeatured&&(savedFeatured===lp.identity||room.remoteParticipants.has(savedFeatured));
+  // Si la identidad guardada ya no está conectada, el anfitrión recupera su pantalla y su permiso de cámara.
+  showFeatured(validSavedFeatured?savedFeatured:lp.identity);
  }
  updateViewerList();
 }
