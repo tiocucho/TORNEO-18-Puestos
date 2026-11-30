@@ -443,6 +443,28 @@ body{background:#050505;color:#f4eee0;padding:14px}
 #videos .person video:not([data-has-video="true"]){opacity:.0!important}
 #videos .person .name{position:relative!important;z-index:3!important}
 
+
+/* Controles de cámara junto a Activar sonido, fuera del video */
+#soundControls{
+ display:flex!important;align-items:center!important;gap:10px!important;
+ flex-wrap:wrap!important;margin:8px 0!important;
+}
+#soundControls>#soundBtn{flex:0 0 auto!important;margin:0!important}
+#soundControls>.live-camera-controls{
+ position:static!important;inset:auto!important;transform:none!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ gap:8px!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;z-index:auto!important;
+}
+#soundControls>.live-camera-controls button{
+ width:46px!important;height:44px!important;min-width:46px!important;
+ margin:0!important;border:1px solid #d4af37!important;border-radius:12px!important;
+ background:#f5d575!important;color:#111!important;font-size:21px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#stage>.live-camera-controls{display:none!important}
+
 </style>
 </head>
 <body>
@@ -751,7 +773,7 @@ function addLocalCard(){
   cameraToggle.setAttribute('aria-label','Encender o apagar cámara');
   controls.append(cameraToggle,flipButton);
  }else{controls.append(camButton,flipButton);}
- $('stage').append(controls);
+ $('soundControls').append(controls);
  if(isHostSession){
   $('hostReturnTop')?.classList.add('hidden');
   const cleanNullText=()=>{
