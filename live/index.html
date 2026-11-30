@@ -482,7 +482,49 @@ body{background:#050505;color:#f4eee0;padding:14px}
  #videos .person video{display:block!important;position:relative!important;width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;aspect-ratio:1/1!important;border-radius:50%!important;object-fit:cover!important}
  #videos .person .participant-avatar{width:42px!important;height:42px!important}
  #videos .person .name{display:flex!important;width:100%!important;justify-content:center!important;text-align:center!important;font-size:8px!important;line-height:1.05!important;padding:2px 0!important;overflow-wrap:anywhere!important}
-}</style>
+}
+/* FIX ESTRUCTURAL: el panel de invitados es una columna hermana del escenario,
+   nunca una capa flotante sobre el video. Se aplica en todos los anchos. */
+.live-layout{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) 88px!important;
+ align-items:stretch!important;
+ gap:8px!important;
+ position:relative!important;
+ min-width:0!important;
+}
+#liveStickyArea{
+ grid-column:1!important;grid-row:1!important;
+ position:relative!important;inset:auto!important;
+ width:auto!important;min-width:0!important;max-width:none!important;
+}
+.live-layout>.participants-panel{
+ grid-column:2!important;grid-row:1!important;
+ position:relative!important;inset:auto!important;
+ float:none!important;transform:none!important;
+ width:88px!important;min-width:88px!important;max-width:88px!important;
+ height:auto!important;max-height:72vh!important;
+ align-self:start!important;overflow-x:hidden!important;overflow-y:auto!important;
+ margin:0!important;padding:6px 3px!important;
+ background:#100e0a!important;border:1px solid #5e4b25!important;border-radius:12px!important;
+ z-index:2!important;
+}
+.live-layout>.participants-panel>h3{display:block!important;text-align:center!important;font-size:9px!important;line-height:1.1!important;margin:2px 0 7px!important}
+.live-layout>.participants-panel #videos{position:static!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important;overflow:visible!important}
+.live-layout>.participants-panel #videos .person{position:relative!important;display:flex!important;flex-direction:column!important;flex:0 0 auto!important;width:76px!important;min-width:76px!important;max-width:76px!important;align-items:center!important;margin:0!important;padding:2px!important}
+.live-layout>.participants-panel #videos .person video,
+.live-layout>.participants-panel #videos .person .participant-avatar{width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;border-radius:50%!important;object-fit:cover!important}
+.live-layout>.participants-panel #videos .person .name{display:block!important;width:100%!important;text-align:center!important;font-size:9px!important;line-height:1.1!important;overflow-wrap:anywhere!important}
+@media(max-width:600px){
+ .live-layout{grid-template-columns:minmax(0,1fr) 64px!important;gap:5px!important}
+ .live-layout>.participants-panel{width:64px!important;min-width:64px!important;max-width:64px!important;max-height:70vh!important;padding:4px 1px!important}
+ .live-layout>.participants-panel>h3{font-size:8px!important}
+ .live-layout>.participants-panel #videos .person{width:58px!important;min-width:58px!important;max-width:58px!important}
+ .live-layout>.participants-panel #videos .person video,
+ .live-layout>.participants-panel #videos .person .participant-avatar{width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important}
+ .stage{width:100%!important;height:70vh!important;min-height:520px!important;max-height:850px!important}
+}
+</style>
 </head>
 <body>
 <header class="brand-header"><div><div class="brand-title">🖤 TÍO CUCHO LIVE 💛</div><div class="brand-subtitle">Sala de conversación · hasta 30 participantes</div></div><span class="test-pill">VISTA DE PRUEBA</span></header>
