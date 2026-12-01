@@ -798,6 +798,30 @@ body{background:#050505;color:#f4eee0;padding:14px}
  #liveStickyArea>.participants-panel #videos .person .name{width:50px!important;max-width:50px!important}
 }
 
+/* iPhone Safari: mantener estable el tamaño del escenario al volver de otra app.
+   svh usa la altura pequeña del viewport y no se recalcula con las barras de Safari. */
+@supports (height: 1svh){
+ @media(max-width:600px){
+  #liveStickyArea>#stage{
+   height:72svh!important;
+   min-height:500px!important;
+   max-height:820px!important;
+   flex:0 0 72svh!important;
+  }
+  #liveStickyArea>.participants-panel{
+   max-height:calc(72svh - 92px)!important;
+  }
+  #stage>#featuredPerson{
+   height:100%!important;
+   min-height:0!important;
+  }
+  #stage>#featuredPerson>#featuredVideo{
+   height:100%!important;
+   max-height:100%!important;
+  }
+ }
+}
+
 </style>
 </head>
 <body>
