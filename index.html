@@ -31,7 +31,7 @@
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
-const firebaseConfig={apiKey:"AIzaSyBDaj8e38W8AOyR6yfNQ7AQoW5bf5i2J9Q",authDomain:"torneo-tio-cucho.firebaseapp.com",databaseURL:"https://torneo-tio-cucho-default-rtdb.firebaseio.com",projectId:"torneo-tio-cucho",storageBucket:"torneo-tio-cucho.firebasestorage.app",messagingSenderId:"468748796216",appId:"1:468748796216:web:2aef532476f612e96801cd",measurementId:"G-2TZXHKNG6R"};
+const firebaseConfig={apiKey:"AIzaSyDtTWScRh5dqecGUO8IEG_58_EmBZ6jNB0",authDomain:"torneo-tio-cucho-nuevo.firebaseapp.com",databaseURL:"https://torneo-tio-cucho-nuevo-default-rtdb.firebaseio.com",projectId:"torneo-tio-cucho-nuevo",storageBucket:"torneo-tio-cucho-nuevo.firebasestorage.app",messagingSenderId:"78906289515",appId:"1:78906289515:web:6f6ef9b0184a5ffd5db02e",measurementId:"G-23R0KE1RSR"};
 const TOTAL=18;let PRICE=110000,seats={},selected=new Set(),splitMode="one",busy=false,db=null,seatsRef=null,tournamentStatus="open",authReady=false;
 const $=id=>document.getElementById(id);
 try{firebase.initializeApp(firebaseConfig);db=firebase.database();seatsRef=db.ref("players")}catch(e){console.error(e)}
