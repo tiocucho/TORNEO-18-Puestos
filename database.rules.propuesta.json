@@ -1,0 +1,41 @@
+{
+  "rules": {
+    ".read": "auth != null && auth.token.email === 'joalalir@gmail.com'",
+    ".write": "auth != null && auth.token.email === 'joalalir@gmail.com'",
+    "players": {
+      ".read": true,
+      "$puesto": {
+        ".write": "auth != null && ((auth.token.email === 'joalalir@gmail.com') || (!data.exists() && newData.exists() && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('accountProfiles').child(auth.uid).child('enabled').val() === true && newData.child('createdBy').val() === auth.uid && $puesto.matches(/^([1-9]|1[0-8])$/)))",
+        ".validate": "newData.hasChildren(['names','status','createdBy','createdAt'])"
+      }
+    },
+    "participants": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'joalalir@gmail.com'"
+    },
+    "qualification": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'joalalir@gmail.com'"
+    },
+    "settings": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'joalalir@gmail.com'"
+    },
+    "tournament": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'joalalir@gmail.com'"
+    },
+    "accountProfiles": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'joalalir@gmail.com')",
+        ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.hasChildren(['username','realName','publicAlias','phone','enabled']) && newData.child('enabled').val() === true && newData.child('username').isString() && newData.child('realName').isString() && newData.child('publicAlias').isString() && newData.child('phone').isString()"
+      }
+    },
+    "publicProfiles": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.token.email === 'joalalir@gmail.com'"
+      }
+    }
+  }
+}
