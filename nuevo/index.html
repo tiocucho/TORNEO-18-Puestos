@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tío Cucho — Selector nuevo</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#171717;--gold:#d8ad45;--muted:#aaa;--line:#3a3020}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#292013,#090909 55%);color:#f7f2e7;font:16px system-ui,-apple-system,sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}.brand{text-align:center;padding:20px 0}.brand h1{margin:0;color:var(--gold);letter-spacing:2px;font-size:clamp(28px,7vw,42px)}.brand p{color:var(--muted);margin:6px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 10px 30px #0006}
+h2{font-size:20px;margin:0 0 14px;color:var(--gold)}label{display:block;color:#ddd;font-size:14px;margin:12px 0 6px}input,select,button{font:inherit;width:100%;padding:13px;border-radius:10px;border:1px solid #51452f;background:#0e0e0e;color:#fff}button{background:var(--gold);color:#17120a;font-weight:750;border:0;margin-top:12px;cursor:pointer}button.secondary{background:#302819;color:#f4d88f;border:1px solid var(--gold)}button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.seat{border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;background:#111;min-height:92px}.seat strong{display:block;color:var(--gold);font-size:19px}.seat small{display:block;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}.seat.taken{background:#292018;border-color:#6d4e1a}.seat.taken strong{color:#e6a45b}.muted{color:var(--muted);font-size:14px}.hidden{display:none!important}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.notice{padding:10px;border-radius:10px;background:#282216;color:#f3d58a;margin-top:10px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.topline a{color:var(--gold)}@media(min-width:600px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body><main>
+<header class="brand"><h1>TÍO CUCHO</h1><p>Selector oficial de puestos · Sistema nuevo</p></header>
+<section class="card" id="loginCard"><h2>Ingreso de jugadores</h2><p class="muted">Las cuentas son entregadas por el organizador. No existe registro público.</p>
+<label>Correo electrónico</label><input id="email" type="email" autocomplete="username" placeholder="Tu correo">
+<label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Tu contraseña">
+<button id="loginBtn">Ingresar</button><p id="loginMsg" class="muted" aria-live="polite"></p></section>
+<section id="game" class="hidden">
+<div class="card"><div class="topline"><div><strong id="welcome">Bienvenido</strong><div class="muted" id="priceText"></div></div><button class="secondary" id="logoutBtn" style="width:auto;margin:0">Salir</button></div><p class="muted">Elegí un puesto disponible. Tu reserva queda vinculada a tu cuenta.</p></div>
+<section class="card"><h2>Puestos disponibles</h2><div id="seats" class="grid"></div><p class="muted" id="seatMsg"></p></section>
+<section class="card hidden" id="reserveCard"><h2>Confirmar puesto <span id="selectedSeat"></span></h2>
+<label>Nombre del jugador</label><input id="playerName" maxlength="60" placeholder="Nombre y apellido">
+<label>Modalidad</label><select id="mode"><option value="solo">Solo</option><option value="family">Familiar (2 personas)</option></select>
+<div id="secondWrap" class="hidden"><label>Nombre del segundo jugador</label><input id="secondName" maxlength="60" placeholder="Nombre y apellido"></div>
+<button id="reserveBtn">Reservar puesto</button><button class="secondary" id="cancelBtn">Cancelar</button><p id="reserveMsg" class="muted"></p></section>
+</section>
+<footer class="muted" style="text-align:center;padding:18px">Sistema independiente · Acceso autorizado por el organizador</footer>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyDtTWScRh5dqecGUO8IEG_58_EmBZ6jNB0",authDomain:"torneo-tio-cucho-nuevo.firebaseapp.com",databaseURL:"https://torneo-tio-cucho-nuevo-default-rtdb.firebaseio.com",projectId:"torneo-tio-cucho-nuevo",storageBucket:"torneo-tio-cucho-nuevo.firebasestorage.app",messagingSenderId:"78906289515",appId:"1:78906289515:web:6f6ef9b0184a5ffd5db02e",measurementId:"G-23R0KE1RSR"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.database();const ADMIN_EMAIL="joalalir@gmail.com";
+const $=id=>document.getElementById(id);let currentUser=null,profile=null,selected=null,seatData={},price=100000;
+function msg(id,s){$(id).textContent=s}
+function money(n){return Number(n||0).toLocaleString("es-PY")+" Gs."}
+$("loginBtn").onclick=async()=>{msg("loginMsg","Verificando acceso...");try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value)}catch(e){msg("loginMsg","No se pudo ingresar. Revisá correo y contraseña.")}}
+$("logoutBtn").onclick=()=>auth.signOut();$("mode").onchange=()=> $("secondWrap").classList.toggle("hidden",$("mode").value!=="family");
+$("cancelBtn").onclick=()=>{$("reserveCard").classList.add("hidden");selected=null};
+auth.onAuthStateChanged(async user=>{currentUser=user;profile=null;if(!user){$("loginCard").classList.remove("hidden");$("game").classList.add("hidden");return}
+if(user.email===ADMIN_EMAIL){$("loginCard").classList.add("hidden");$("game").classList.add("hidden");msg("loginMsg","Cuenta de organizador. Ingresá desde el panel del organizador.");return}
+try{const s=await db.ref("authorizedUsers/"+user.uid).once("value");profile=s.val();if(!profile||profile.enabled!==true){await auth.signOut();msg("loginMsg","Esta cuenta todavía no está autorizada por el organizador.");return}
+$("loginCard").classList.add("hidden");$("game").classList.remove("hidden");$("welcome").textContent="Hola, "+(profile.publicName||profile.username||"jugador");loadSettings();watchSeats()
+}catch(e){await auth.signOut();msg("loginMsg","No se pudo verificar tu autorización. Contactá al organizador.")}});
+function loadSettings(){db.ref("settings").on("value",s=>{const v=s.val()||{};price=v.price||100000;$("priceText").textContent="Precio por puesto: "+money(price)})}
+function watchSeats(){db.ref("players").on("value",s=>{seatData=s.val()||{};renderSeats()})}
+function renderSeats(){const root=$("seats");root.innerHTML="";for(let i=1;i<=15;i++){const p=seatData[i];const b=document.createElement("button");b.className="seat"+(p?" taken":"");b.disabled=!!p;b.innerHTML="<strong>Puesto "+i+"</strong><small>"+(p?(p.paid?"PAGADO":"RESERVADO"):"DISPONIBLE")+"</small>";if(!p)b.onclick=()=>choose(i);root.appendChild(b)}msg("seatMsg",Object.keys(seatData).length+" puestos ocupados de 15 visibles.")}
+function choose(n){selected=n;$("selectedSeat").textContent=n;$("reserveCard").classList.remove("hidden");$("reserveMsg").textContent="";$("playerName").value="";$("secondName").value="";$("reserveCard").scrollIntoView({behavior:"smooth"})}
+$("reserveBtn").onclick=async()=>{if(!currentUser||!profile||selected===null)return;const name=$("playerName").value.trim(),mode=$("mode").value,second=$("secondName").value.trim();if(!name||(mode==="family"&&!second)){msg("reserveMsg","Completá los nombres solicitados.");return}
+$("reserveBtn").disabled=true;try{const ref=db.ref("players/"+selected);const result=await ref.transaction(old=>old===null?{seat:String(selected),name,secondName:mode==="family"?second:"",mode,createdBy:currentUser.uid,createdAt:firebase.database.ServerValue.TIMESTAMP,status:"reservado",paid:false,pointsApplied:false,points:0}:undefined);if(!result.committed){msg("reserveMsg","Ese puesto acaba de ser ocupado. Elegí otro.");}else{$("reserveCard").classList.add("hidden");msg("seatMsg","¡Puesto "+selected+" reservado correctamente!");selected=null}}catch(e){msg("reserveMsg","No se pudo reservar. Verificá tu conexión o contactá al organizador.")}finally{$("reserveBtn").disabled=false}}
+</script></body></html>
