@@ -15,7 +15,7 @@
 
 <button id="logout" class="secondary">CERRAR SESIÓN</button></div></main>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script><script>
-const firebaseConfig={apiKey:"AIzaSyBDaj8e38W8AOyR6yfNQ7AQoW5bf5i2J9Q",authDomain:"torneo-tio-cucho.firebaseapp.com",databaseURL:"https://torneo-tio-cucho-default-rtdb.firebaseio.com",projectId:"torneo-tio-cucho",storageBucket:"torneo-tio-cucho.firebasestorage.app",messagingSenderId:"468748796216",appId:"1:468748796216:web:2aef532476f612e96801cd"};
+const firebaseConfig={apiKey:"AIzaSyDtTWScRh5dqecGUO8IEG_58_EmBZ6jNB0",authDomain:"torneo-tio-cucho-nuevo.firebaseapp.com",databaseURL:"https://torneo-tio-cucho-nuevo-default-rtdb.firebaseio.com",projectId:"torneo-tio-cucho-nuevo",storageBucket:"torneo-tio-cucho-nuevo.firebasestorage.app",messagingSenderId:"78906289515",appId:"1:78906289515:web:6f6ef9b0184a5ffd5db02e"};
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.database(),playersRef=db.ref('players'),participantsRef=db.ref('participants'),qualificationRef=db.ref('qualification'),settingsRef=db.ref('settings/tournament');
 const publicProfilesRef=db.ref('publicProfiles'),accountProfilesRef=db.ref('accountProfiles');const ALIASES=[{alias:'0971367727',name:'José Alfredo Alfonso',bank:'Familiar'},{alias:'4029694',name:'Patricia Benítez',bank:'Familiar'},{alias:'0992879107',name:'Rodolfo Richard Oliveira',bank:'Familiar'}];
 const $=id=>document.getElementById(id);
