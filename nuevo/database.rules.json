@@ -1,29 +1,23 @@
 {
   "rules": {
     ".read": false,
-    ".write": false,
-    "authorizedUsers": {
-      ".read": "auth != null && auth.token.email === 'joalalir@gmail.com'",
-      "$uid": {
-        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'joalalir@gmail.com')",
-        ".write": "auth != null && auth.token.email === 'joalalir@gmail.com'"
-      }
-    },
+    ".write": "auth != null && auth.token.email === 'joalalir@gmail.com'",
     "players": {
       ".read": true,
       "$seat": {
-        ".write": "auth != null && (auth.token.email === 'joalalir@gmail.com' || (!data.exists() && newData.exists() && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('authorizedUsers').child(auth.uid).child('enabled').val() === true && root.child('settings').child('status').val() === 'open' && newData.child('createdBy').val() === auth.uid && newData.child('seat').val() === $seat && $seat.matches(/^([1-9]|1[0-5])$/)))",
-        ".validate": "auth != null && (auth.token.email === 'joalalir@gmail.com' || (newData.hasChildren(['seat','name','secondName','mode','createdBy','createdAt','status','paid','pointsApplied','points']) && newData.child('seat').val() === $seat && newData.child('name').isString() && newData.child('secondName').isString() && (newData.child('mode').val() === 'solo' || newData.child('mode').val() === 'family') && newData.child('createdBy').val() === auth.uid && newData.child('createdAt').isNumber() && newData.child('status').val() === 'reservado' && newData.child('paid').val() === false && newData.child('pointsApplied').val() === false && newData.child('points').val() === 0 && ((newData.child('mode').val() === 'solo' && newData.child('secondName').val() === '') || (newData.child('mode').val() === 'family' && newData.child('secondName').val().length > 0))))",
-        "$other": { ".validate": "auth != null && auth.token.email === 'joalalir@gmail.com'" }
+        ".write": "auth != null && (auth.token.email === 'joalalir@gmail.com' || (!data.exists() && newData.exists() && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('authorizedUsers').child(auth.uid).child('enabled').val() === true && root.child('settings').child('tournament').child('status').val() !== 'in_progress' && newData.child('createdBy').val() === auth.uid && newData.child('seat').val() === $seat && $seat.matches(/^([1-9]|1[0-8])$/)))",
+        ".validate": "auth != null && (auth.token.email === 'joalalir@gmail.com' || (newData.hasChildren(['seat','status','names','mode','points','paid','pointsApplied','createdBy','createdAt']) && newData.child('seat').val() === $seat && newData.child('status').val() === 'held' && newData.child('names').hasChildren() && (newData.child('mode').val() === 'one' || newData.child('mode').val() === 'two') && newData.child('createdBy').val() === auth.uid && newData.child('paid').val() === false && newData.child('pointsApplied').val() === false))"
       }
     },
-    "participants": {
-      ".read": true,
-      ".write": "auth != null && auth.token.email === 'joalalir@gmail.com'"
+    "participants": { ".read": true },
+    "settings": { ".read": true },
+    "publicProfiles": { ".read": true },
+    "authorizedUsers": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'joalalir@gmail.com')"
+      }
     },
-    "settings": {
-      ".read": true,
-      ".write": "auth != null && auth.token.email === 'joalalir@gmail.com'"
-    }
+    "accountProfiles": { ".read": "auth != null && auth.token.email === 'joalalir@gmail.com'" },
+    "qualification": { ".read": "auth != null && auth.token.email === 'joalalir@gmail.com'" }
   }
 }
