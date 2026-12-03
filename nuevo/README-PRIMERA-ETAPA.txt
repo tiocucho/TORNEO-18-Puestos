@@ -2,28 +2,29 @@ TIO CUCHO — SISTEMA NUEVO INDEPENDIENTE
 Proyecto Firebase: torneo-tio-cucho-nuevo
 Rama de desarrollo: sistema-nuevo-independiente
 
+ADMINISTRADOR CONFIRMADO
+Correo administrador: joalalir@gmail.com
+Este correo debe existir como usuario de Firebase Authentication en el proyecto nuevo, con contraseña, antes de ingresar al panel.
+
 ARCHIVOS
 - index.html: selector de jugadores, acceso con correo/contraseña y 15 puestos visibles.
 - organizador.html: panel de administración, cuentas autorizadas, pagos y puntos manuales.
 - firebase-config.js: configuración web de Firebase.
 - database.rules.json: propuesta de reglas, NO publicar todavía.
 
-ALTA DE JUGADORES
-En esta primera versión, las cuentas de acceso se crean manualmente en Firebase Console:
-Authentication > Users > Add user.
-Luego, desde el panel organizador, se registra el UID, alias, nombre público y teléfono para habilitar la cuenta.
-No hay formulario público de registro. Una cuenta sin autorización no puede reservar.
-
-ADMINISTRADOR
-El borrador usa joalalir@gmail.com como correo administrador, según la configuración previa del panel antiguo. Confirmar que ese correo es el que usarás para iniciar sesión en el proyecto nuevo.
-La cuenta administradora también debe existir en Authentication con proveedor correo/contraseña.
+ALTA DE JUGADORES — PROCEDIMIENTO TEMPORAL SEGURO
+1. El administrador crea manualmente cada cuenta desde Firebase Console > Authentication > Users > Add user.
+2. Copia el UID generado.
+3. Entra al panel organizador y registra el UID, alias, nombre público y teléfono para habilitar la cuenta.
+4. No hay formulario público de registro. Una cuenta sin autorización no puede reservar.
+Nota: la creación de cuentas desde el panel web requiere un backend seguro con Firebase Admin SDK; no se debe implementar usando credenciales privadas dentro del navegador. Por ahora el alta de Authentication se realiza desde Firebase Console.
 
 SEGURIDAD
 - La propuesta exige cuenta no anónima, UID autorizado y torneo abierto para reservar.
-- Solo el administrador puede autorizar/bloquear usuarios, cambiar configuración, pagos, puntos o liberar puestos.
+- Solo joalalir@gmail.com puede autorizar/bloquear usuarios, cambiar configuración, pagos, puntos o liberar puestos.
 - Los jugadores pueden leer el estado de puestos; no pueden modificar reservas existentes.
 - La regla de validación debe probarse en el simulador de Firebase antes de publicarse.
-- Nunca publicar estas reglas hasta confirmar el correo administrador y ejecutar pruebas con una cuenta autorizada y otra no autorizada.
+- Nunca publicar estas reglas hasta probar con una cuenta autorizada, una no autorizada y el administrador.
 
 ALCANCE DE ESTA PRIMERA VERSIÓN
 - 15 puestos visibles.
